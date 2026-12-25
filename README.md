@@ -370,7 +370,7 @@ Origin AI treats content verification as **multi-signal forensic evidence gather
 On every decoded image resized cleanly into an analysis raster (`<= 512 px` per side in sRGB), [`src/lib/image-metrics.ts`](src/lib/image-metrics.ts) and [`src/lib/forensic-compute.ts`](src/lib/forensic-compute.ts) compute:
 
 - **Channel & Entropy Statistics**: Per-channel RGB mean/standard deviation, 12-bit quantized palette count (`quantizedColorCount`), flat 8×8 block ratio, and ITU-R BT.709 luminance Shannon entropy (bits per pixel).
-- **Spatial & Edge Derivatives**: 3×3 discrete Laplacian variance (`laplacianVariance` — treated strictly as spatial variation/sharpness rather than camera grain proof) and Sobel gradient edge density plus axis-aligned edge ratio.
+- **Spatial & Edge Derivatives**: 3×3 discrete Laplacian variance (`laplacianVariance`, treated strictly as spatial variation/sharpness rather than camera grain proof) and Sobel gradient edge density plus axis-aligned edge ratio.
 - **2D Frequency Spectrum (`2D-FFT`)**: Bilinear-resampled 64×64 separable 2D Hann-windowed, DC-subtracted Cooley-Tukey Radix-2 FFT binned across 8 isotropic Nyquist radial rings, extracting `highFreqEnergyRatio`, `spectralRollOff`, `azimuthalPeakRatio`, and log ring energies.
 - **Noise Residual (`3×3 SRM High-Pass`)**: Second-order spatial high-pass residual computing `residualVariance`, `residualStdDev`, `residualMeanAbs`, and excess-style fourth-moment `residualKurtosis`.
 - **Integrity & Perceptual Similarity**: Cryptographic `SHA-256` digest of exact source bytes plus 64-bit grayscale `dHash` for perceptual near-duplicate lookup.
@@ -403,7 +403,7 @@ Origin AI does **not** require a dedicated NVIDIA GPU (including RTX workstation
 
 Users, reviewers, and researchers should account for the following documented limitations:
 
-- **Micro-corpus scale**: The committed repository corpus (`origin-ai-repo-micro-corpus@1.0.0`) contains `4` base assets (`3` decodable images + `1` intentionally corrupt failure-boundary file, expanded to `16` evaluation rows across transforms). It verifies pipeline reproducibility and regressions—**not** generalizable population accuracy.
+- **Micro-corpus scale**: The committed repository corpus (`origin-ai-repo-micro-corpus@1.0.0`) contains `4` base assets (`3` decodable images plus `1` intentionally corrupt failure-boundary file, expanded to `16` evaluation rows across transforms). It verifies pipeline reproducibility and regressions rather than generalizable population accuracy.
 - **Uncalibrated verdicts**: Vision gateway scores reflect contextual qualitative reasoning by upstream multimodal LLMs rather than statistically calibrated probabilities (`calibrated: false`).
 - **Transformation sensitivity**: Aggressive social-media JPEG recompression (`jpeg_q50`), downscaling, cropping, and screen captures alter noise residuals and can shift heuristic modality boundaries (for example, pushing clean vector artwork toward `mixed_media` after lossy JPEG quantization).
 - **Modern generator evolution**: Legible typography, realistic shadows, or clean illustrations can lead multimodal models to false-negative assessments (as shown directly in the `image-scan-report.png` screenshot above), while heavy Lightroom/mobile computational photography can trigger false-positive smoothness signals.
