@@ -417,32 +417,32 @@ Statuses below reflect verified implementation state in the codebase:
 
 ### Foundation
 
-- [x] **Implemented** — Server-isolated TanStack Start + Nitro runtime, Supabase auth/guest hashing, sliding-window quotas, and 7-day private storage TTL
-- [x] **Implemented** — Strict binary upload validation (`10 MB` cap, `40 MP` decompression guard, magic headers & tail checks)
-- [ ] **Partially Implemented** — Move CI, CodeQL, and Release workflows from [`workflows/`](workflows/) into `.github/workflows/` so GitHub Actions executes automatically on PRs
+- [x] **Implemented**: Server-isolated TanStack Start + Nitro runtime, Supabase auth/guest hashing, sliding-window quotas, and 7-day private storage TTL
+- [x] **Implemented**: Strict binary upload validation (`10 MB` cap, `40 MP` decompression guard, magic headers & tail checks)
+- [ ] **Partially Implemented**: Move CI, CodeQL, and Release workflows from [`workflows/`](workflows/) into `.github/workflows/` so GitHub Actions executes automatically on PRs
 
 ### Forensic Analysis
 
-- [x] **Implemented** — Deterministic pixel stats, Shannon entropy, Laplacian variance, Sobel edge metrics, modality classification, and 5 applicability states (`v3.0.0`)
-- [x] **Implemented** — CPU 2D Radix-2 FFT spectral analysis and 3×3 SRM high-pass noise residual extraction (`cpu-ts-v1`)
-- [ ] **Planned** — Sub-pixel camera PRNU fixed-pattern noise dataset preparation and wavelet residual extractors
+- [x] **Implemented**: Deterministic pixel stats, Shannon entropy, Laplacian variance, Sobel edge metrics, modality classification, and 5 applicability states (`v3.0.0`)
+- [x] **Implemented**: CPU 2D Radix-2 FFT spectral analysis and 3×3 SRM high-pass noise residual extraction (`cpu-ts-v1`)
+- [ ] **Planned**: Sub-pixel camera PRNU fixed-pattern noise dataset preparation and wavelet residual extractors
 
 ### AI Detection & Multimodal Verification
 
-- [x] **Implemented** — Streaming SSE text analysis (`analyzeText`) and multimodal JSON vision analysis (`analyzeImage`) with correlation dampening
-- [ ] **Planned** — Connected server-side detection pipelines and verification reports for Video (`<= 200 MB`) and Document (`<= 20 MB`) tabs
+- [x] **Implemented**: Streaming SSE text analysis (`analyzeText`) and multimodal JSON vision analysis (`analyzeImage`) with correlation dampening
+- [ ] **Planned**: Connected server-side detection pipelines and verification reports for Video (`<= 200 MB`) and Document (`<= 20 MB`) tabs
 
 ### Benchmarking & Research
 
-- [x] **Experimental** — Manifest governance (`benchmark-dataset.ts`), ROC/PR/calibration-gate evaluation (`image-benchmark.ts`), CLI runner (`run-forensic-benchmark.ts`), and `/evaluation` route
-- [ ] **Planned** — Multi-source, openly licensed labeled evaluation corpus (`>= 50`–`500+` independent assets per class) for empirical calibration (Platt / temperature scaling)
-- [ ] **Partially Implemented** — External Python/CUDA inference service wired to `FORENSIC_GPU_SERVICE_URL` for CNN/ViT artifact detectors
+- [x] **Experimental**: Manifest governance (`benchmark-dataset.ts`), ROC/PR/calibration-gate evaluation (`image-benchmark.ts`), CLI runner (`run-forensic-benchmark.ts`), and `/evaluation` route
+- [ ] **Planned**: Multi-source, openly licensed labeled evaluation corpus (`50` to `500+` independent assets per class) for empirical calibration (Platt / temperature scaling)
+- [ ] **Partially Implemented**: External Python/CUDA inference service wired to `FORENSIC_GPU_SERVICE_URL` for CNN/ViT artifact detectors
 
 ### Developer Experience & Community
 
-- [x] **Implemented** — Comprehensive Vitest unit, PDF, and Security Matrix UI tests plus multi-page PDF and Markdown export
-- [x] **Implemented** — ECWoC '27 contributor documentation, issue/PR templates, and `docs/ASSET_ATTRIBUTION.md`
-- [ ] **Planned** — Public GitHub Discussions enablement and labeled starter issue backlog
+- [x] **Implemented**: Automated Vitest unit, PDF, and Security Matrix UI tests plus multi-page PDF and Markdown export
+- [x] **Implemented**: ECWoC '27 contributor documentation, issue/PR templates, `docs/ASSET_ATTRIBUTION.md`, and [ECWoC '27 Development Roadmap](docs/roadmap/README.md)
+- [ ] **Planned**: Public GitHub Discussions enablement and published issue backlog from [`docs/roadmap/issues/`](docs/roadmap/issues/)
 
 ---
 
@@ -474,7 +474,7 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 ## Good First Issues
 
-> There are currently zero open numbered issues in [MRINALPRAKASHFSD/Origin_AI/issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). Maintainers and new contributors can open starter issues directly from the actionable checklist below:
+> There are currently zero open numbered issues in [MRINALPRAKASHFSD/Origin_AI/issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). A prioritized 24-issue planning backlog (including 8 starter tasks) lives in the [ECWoC '27 Development Roadmap](docs/roadmap/README.md). Maintainers and new contributors can start directly from the checklist below:
 
 | Area                     | Candidate Starter Tasks in Current Codebase                                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -524,7 +524,7 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 <details>
 <summary><strong>What types of content can it analyze?</strong></summary>
-<p>Text (50–25,000 characters) and Images (JPEG, PNG, WebP up to 10 MB and 40 MP) are implemented and working today. Video and Document tabs in <code>/analyze</code> currently check file constraints on the client only and explicitly indicate that detection is not yet connected.</p>
+<p>Text (200 to 20,000 characters) and Images (JPEG, PNG, WebP up to 10 MB and 40 MP) are implemented and working today. Video and Document tabs in <code>/analyze</code> currently check file constraints on the client only and explicitly indicate that detection is not yet connected.</p>
 </details>
 
 <details>
