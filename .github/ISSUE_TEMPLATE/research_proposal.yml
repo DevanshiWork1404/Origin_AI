@@ -1,0 +1,54 @@
+name: Research Proposal
+description: Propose a forensic metric, benchmark dataset, calibration method, or detection experiment
+title: "research: "
+labels: ["research", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thank you for proposing forensic research for Origin AI. Please include clear methodology,
+        expected failure modes, and dataset licensing details so maintainers can review reproducibly.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Research Hypothesis & Objective
+      description: What forensic signal, calibration method, or detection question does this explore?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Research Area
+      options:
+        - Image Forensics (Spatial / Spectral / Noise Residual)
+        - Text Forensics & Stylometry
+        - Modality Classification & Applicability
+        - Benchmark Dataset & Provenance
+        - Calibration & Uncertainty Quantification
+        - CPU / GPU Compute Acceleration
+        - Video or Document Pipeline
+    validations:
+      required: true
+  - type: textarea
+    id: methodology
+    attributes:
+      label: Proposed Methodology & Metrics
+      description: How will discrimination, false-positive rate, and transformation stability be measured?
+    validations:
+      required: true
+  - type: textarea
+    id: dataset_licensing
+    attributes:
+      label: Dataset Sources & Licensing (If Applicable)
+      description: Document dataset source, sample size, ground-truth verification, and license terms.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safeguards
+    attributes:
+      label: Scientific & Compute Checks
+      options:
+        - label: Runs cleanly on CPU without requiring dedicated GPU hardware
+          required: false
+        - label: Avoids presenting uncalibrated heuristic scores as statistical probabilities
+          required: false
