@@ -53,14 +53,14 @@ Origin AI is **not** a universal truth detector. It is a forensic inspection and
 
 ## Vision and Objectives
 
-Origin AI has been selected as an approved project for **Elite Coders Winter of Code 2027 (ECWoC '27)**, maintained by **Mrinal Prakash**. The long-term roadmap separates live production capabilities from ongoing research objectives:
+Origin AI has been selected as an approved project for **Elite Coders Winter of Code 2027 (ECWoC '27)**, maintained by **Mrinal Prakash**. The project separates production features from active research goals:
 
-- **Evidence-driven verification** _(Implemented core)_: Separate direct measurements, interpretative visual signals, security boundary checks, and unavailable instrumentation in every report.
-- **Modality-aware analysis** _(Implemented for text and images)_: Classify images by content type before evaluating forensic categories so invalid priors are skipped cleanly.
-- **Reproducible benchmarking** _(Experimental prototype)_: Build versioned datasets with verified provenance, transformation robustness slices, and strict calibration sample gates (`>= 50` binary samples, `>= 20` per class).
-- **CPU-first, GPU-optional compute** _(Implemented architecture)_: Keep all spectral and residual extraction working natively on standard CPUs while keeping an external CUDA/Triton HTTP adapter modular (`FORENSIC_GPU_SERVICE_URL`).
-- **Expanded modalities** _(Planned objective)_: Connect real verification pipelines for uploaded video and multi-page documents instead of displaying placeholder scores.
-- **Camera sensor forensics & learned detectors** _(Planned research objective)_: Evaluate PRNU fixed-pattern noise, wavelet-domain models, and Vision Transformer backbones against diverse labeled benchmarks.
+- **Evidence-driven verification** (Implemented): Separates direct measurements, visual interpretation, security boundary checks, and unavailable instrumentation in every report.
+- **Modality-aware analysis** (Implemented for text and images): Classifies images by content type before evaluating forensic categories so invalid priors are skipped cleanly.
+- **Reproducible benchmarking** (Experimental prototype): Builds versioned datasets with verified provenance, transformation robustness slices, and sample-size calibration gates (`>= 50` binary samples, `>= 20` per class).
+- **CPU-first, GPU-optional compute** (Implemented architecture): Runs spectral and residual extraction natively on standard CPUs while keeping an external CUDA/Triton HTTP adapter modular (`FORENSIC_GPU_SERVICE_URL`).
+- **Expanded modalities** (Planned): Connects verification pipelines for uploaded video and multi-page documents instead of UI stubs.
+- **Camera sensor forensics and learned detectors** (Planned research): Evaluates PRNU fixed-pattern noise, wavelet models, and Vision Transformer backbones against diverse labeled benchmarks.
 
 ---
 
@@ -104,7 +104,7 @@ flowchart LR
     Infer["AI Gateway Analysis (SSE Stream or Vision JSON)"]
     Aggregate["Correlation Dampening & Abstention Rules"]
     Report["Verification Report (Interactive UI + Markdown + pdf-lib PDF)"]
-    Planned["Video & Document Analyzers (Planned — Currently UI Stub Only)"]
+    Planned["Video & Document Analyzers (Planned: UI Stub Only)"]
 
     Input --> Check
     Check --> Proc
@@ -144,7 +144,7 @@ flowchart LR
 
 | Category                                           | Capability & Technical Details                                                                                                                                                          | Module(s)                                                                                                                                                        | Status                       |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| **AI Text Verification**                           | Server-side SSE streaming analysis (`50`–`25,000` chars), passage-level segmentation, stylometric markers, correlation dampening, and 26-section reports                                | `src/lib/ai-gateway.ts`, `src/lib/analyze.functions.ts`, `src/lib/verification-report.ts`                                                                        | **Implemented**              |
+| **AI Text Verification**                           | Server-side SSE streaming analysis (`200` to `20,000` chars), passage-level segmentation, stylometric markers, correlation dampening, and 26-section reports                            | `src/lib/ai-gateway.ts`, `src/lib/analyze.functions.ts`, `src/lib/verification-report.ts`                                                                        | **Implemented**              |
 | **Upload Hardening & Decompression Guard**         | Validates extension/MIME parity, file magic headers, trailing EOF markers, `10 MB` cap, `16×16` min bounds, and `40 MP` (`16,384 px`) limit                                             | `src/lib/file-validation.ts`, `src/lib/image-normalization.ts`                                                                                                   | **Implemented**              |
 | **Image Integrity & Perceptual Similarity**        | Computes cryptographic **SHA-256** digest from raw uploaded bytes and 64-bit grayscale difference hash (**dHash**) for similarity checks                                                | `src/lib/image-normalization.ts`                                                                                                                                 | **Implemented**              |
 | **Modality Classification & Applicability**        | Classifies `photograph`, `digital_illustration`, `vector_graphic`, `screenshot`, `scanned_document`, or `mixed_media`; enforces 5 metric applicability states                           | `src/lib/image-metrics.ts` (`v3.0.0`)                                                                                                                            | **Implemented**              |
@@ -190,11 +190,11 @@ All application screenshots below were captured directly from the running Origin
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/home-landing.png" alt="Origin AI landing page showing forensic grid hero, mode selector for Text, Image, Video, and Document, and honest status badges" />
-      <p align="center"><strong>Landing Page (<code>/</code>)</strong> — Forensic workspace entry highlighting supported workflows and principles.</p>
+      <p align="center"><strong>Landing Page (<code>/</code>)</strong>: Forensic workspace entry showing supported workflows and principles.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/image-analyze.png" alt="Origin AI image analysis workspace showing drag-and-drop image upload rules for JPG, PNG, and WebP up to 10 MB" />
-      <p align="center"><strong>Image Analysis Workspace (<code>/analyze?mode=image</code>)</strong> — Format bounds, private bucket note, and client-side metadata inspection.</p>
+      <p align="center"><strong>Image Analysis Workspace (<code>/analyze?mode=image</code>)</strong>: Format bounds, private bucket note, and client-side metadata inspection.</p>
     </td>
   </tr>
 </table>
@@ -205,11 +205,11 @@ All application screenshots below were captured directly from the running Origin
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/image-scan-report.png" alt="Origin AI live image forensic audit report showing executive verdict banner, PDF and Markdown download buttons, 40/40 verified security controls, and uncalibrated heuristic score label" />
-      <p align="center"><strong>Image Verification Report (<code>/scans/$id</code>)</strong> — Live scan showing PDF/Markdown export actions, 40/40 verified security controls, and explicit uncalibrated heuristic labels. <em>Note how the crisp typography in this test poster caused the uncalibrated model to score it low on AI likelihood—illustrating why heuristic outputs must never be treated as ground truth.</em></p>
+      <p align="center"><strong>Image Verification Report (<code>/scans/$id</code>)</strong>: Live scan showing PDF/Markdown export actions, 40/40 verified security controls, and explicit uncalibrated heuristic labels. <em>Note how the crisp typography in this test poster caused the uncalibrated model to score it low on AI likelihood, illustrating why heuristic outputs must never be treated as ground truth.</em></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/evaluation-dashboard.png" alt="Origin AI internal /evaluation research dashboard displaying an amber experimental warning banner, dataset size of 16 samples, abstained baseline accuracy, unsupported calibration status, and stratified slice table" />
-      <p align="center"><strong>Research Evaluation Dashboard (<code>/evaluation</code>)</strong> — Displays offline benchmark size, abstention rate, ROC/PR-AUC, sample-gated calibration status (<code>Unsupported</code> on N&lt;50), and transformation slices.</p>
+      <p align="center"><strong>Research Evaluation Dashboard (<code>/evaluation</code>)</strong>: Displays offline benchmark size, abstention rate, ROC/PR-AUC, sample-gated calibration status (<code>Unsupported</code> on N&lt;50), and transformation slices.</p>
     </td>
   </tr>
 </table>
@@ -264,7 +264,7 @@ All application screenshots below were captured directly from the running Origin
 
 4. **Database and private storage setup (for live scans)**
 
-   Apply the SQL migrations in [`drizzle/migrations/`](drizzle/migrations/) (`0000_migration.sql` through `0003_file_infrastructure.sql`) against your Supabase PostgreSQL instance, and create a private Supabase Storage bucket named `origin-assets` (no public URLs). See [`docs/database.md`](docs/database.md) for schema details.
+   Apply the SQL migrations in [`drizzle/migrations/`](drizzle/migrations/) (`0000_migration.sql` through `0004_security_hardening.sql`) against your Supabase PostgreSQL instance, and create a private Supabase Storage bucket named `origin-assets` (no public URLs). See [`docs/database.md`](docs/database.md) for schema details.
 
 5. **Run the development server**
 
@@ -370,7 +370,7 @@ Origin AI treats content verification as **multi-signal forensic evidence gather
 On every decoded image resized cleanly into an analysis raster (`<= 512 px` per side in sRGB), [`src/lib/image-metrics.ts`](src/lib/image-metrics.ts) and [`src/lib/forensic-compute.ts`](src/lib/forensic-compute.ts) compute:
 
 - **Channel & Entropy Statistics**: Per-channel RGB mean/standard deviation, 12-bit quantized palette count (`quantizedColorCount`), flat 8×8 block ratio, and ITU-R BT.709 luminance Shannon entropy (bits per pixel).
-- **Spatial & Edge Derivatives**: 3×3 discrete Laplacian variance (`laplacianVariance` — treated strictly as spatial variation/sharpness rather than camera grain proof) and Sobel gradient edge density plus axis-aligned edge ratio.
+- **Spatial & Edge Derivatives**: 3×3 discrete Laplacian variance (`laplacianVariance`, treated strictly as spatial variation/sharpness rather than camera grain proof) and Sobel gradient edge density plus axis-aligned edge ratio.
 - **2D Frequency Spectrum (`2D-FFT`)**: Bilinear-resampled 64×64 separable 2D Hann-windowed, DC-subtracted Cooley-Tukey Radix-2 FFT binned across 8 isotropic Nyquist radial rings, extracting `highFreqEnergyRatio`, `spectralRollOff`, `azimuthalPeakRatio`, and log ring energies.
 - **Noise Residual (`3×3 SRM High-Pass`)**: Second-order spatial high-pass residual computing `residualVariance`, `residualStdDev`, `residualMeanAbs`, and excess-style fourth-moment `residualKurtosis`.
 - **Integrity & Perceptual Similarity**: Cryptographic `SHA-256` digest of exact source bytes plus 64-bit grayscale `dHash` for perceptual near-duplicate lookup.
@@ -403,7 +403,7 @@ Origin AI does **not** require a dedicated NVIDIA GPU (including RTX workstation
 
 Users, reviewers, and researchers should account for the following documented limitations:
 
-- **Micro-corpus scale**: The committed repository corpus (`origin-ai-repo-micro-corpus@1.0.0`) contains `4` base assets (`3` decodable images + `1` intentionally corrupt failure-boundary file, expanded to `16` evaluation rows across transforms). It verifies pipeline reproducibility and regressions—**not** generalizable population accuracy.
+- **Micro-corpus scale**: The committed repository corpus (`origin-ai-repo-micro-corpus@1.0.0`) contains `4` base assets (`3` decodable images plus `1` intentionally corrupt failure-boundary file, expanded to `16` evaluation rows across transforms). It verifies pipeline reproducibility and regressions rather than generalizable population accuracy.
 - **Uncalibrated verdicts**: Vision gateway scores reflect contextual qualitative reasoning by upstream multimodal LLMs rather than statistically calibrated probabilities (`calibrated: false`).
 - **Transformation sensitivity**: Aggressive social-media JPEG recompression (`jpeg_q50`), downscaling, cropping, and screen captures alter noise residuals and can shift heuristic modality boundaries (for example, pushing clean vector artwork toward `mixed_media` after lossy JPEG quantization).
 - **Modern generator evolution**: Legible typography, realistic shadows, or clean illustrations can lead multimodal models to false-negative assessments (as shown directly in the `image-scan-report.png` screenshot above), while heavy Lightroom/mobile computational photography can trigger false-positive smoothness signals.
@@ -417,32 +417,32 @@ Statuses below reflect verified implementation state in the codebase:
 
 ### Foundation
 
-- [x] **Implemented** — Server-isolated TanStack Start + Nitro runtime, Supabase auth/guest hashing, sliding-window quotas, and 7-day private storage TTL
-- [x] **Implemented** — Strict binary upload validation (`10 MB` cap, `40 MP` decompression guard, magic headers & tail checks)
-- [ ] **Partially Implemented** — Move CI, CodeQL, and Release workflows from [`workflows/`](workflows/) into `.github/workflows/` so GitHub Actions executes automatically on PRs
+- [x] **Implemented**: Server-isolated TanStack Start + Nitro runtime, Supabase auth/guest hashing, sliding-window quotas, and 7-day private storage TTL
+- [x] **Implemented**: Strict binary upload validation (`10 MB` cap, `40 MP` decompression guard, magic headers & tail checks)
+- [ ] **Partially Implemented**: Move CI, CodeQL, and Release workflows from [`workflows/`](workflows/) into `.github/workflows/` so GitHub Actions executes automatically on PRs
 
 ### Forensic Analysis
 
-- [x] **Implemented** — Deterministic pixel stats, Shannon entropy, Laplacian variance, Sobel edge metrics, modality classification, and 5 applicability states (`v3.0.0`)
-- [x] **Implemented** — CPU 2D Radix-2 FFT spectral analysis and 3×3 SRM high-pass noise residual extraction (`cpu-ts-v1`)
-- [ ] **Planned** — Sub-pixel camera PRNU fixed-pattern noise dataset preparation and wavelet residual extractors
+- [x] **Implemented**: Deterministic pixel stats, Shannon entropy, Laplacian variance, Sobel edge metrics, modality classification, and 5 applicability states (`v3.0.0`)
+- [x] **Implemented**: CPU 2D Radix-2 FFT spectral analysis and 3×3 SRM high-pass noise residual extraction (`cpu-ts-v1`)
+- [ ] **Planned**: Sub-pixel camera PRNU fixed-pattern noise dataset preparation and wavelet residual extractors
 
 ### AI Detection & Multimodal Verification
 
-- [x] **Implemented** — Streaming SSE text analysis (`analyzeText`) and multimodal JSON vision analysis (`analyzeImage`) with correlation dampening
-- [ ] **Planned** — Connected server-side detection pipelines and verification reports for Video (`<= 200 MB`) and Document (`<= 20 MB`) tabs
+- [x] **Implemented**: Streaming SSE text analysis (`analyzeText`) and multimodal JSON vision analysis (`analyzeImage`) with correlation dampening
+- [ ] **Planned**: Connected server-side detection pipelines and verification reports for Video (`<= 200 MB`) and Document (`<= 20 MB`) tabs
 
 ### Benchmarking & Research
 
-- [x] **Experimental** — Manifest governance (`benchmark-dataset.ts`), ROC/PR/calibration-gate evaluation (`image-benchmark.ts`), CLI runner (`run-forensic-benchmark.ts`), and `/evaluation` route
-- [ ] **Planned** — Multi-source, openly licensed labeled evaluation corpus (`>= 50`–`500+` independent assets per class) for empirical calibration (Platt / temperature scaling)
-- [ ] **Partially Implemented** — External Python/CUDA inference service wired to `FORENSIC_GPU_SERVICE_URL` for CNN/ViT artifact detectors
+- [x] **Experimental**: Manifest governance (`benchmark-dataset.ts`), ROC/PR/calibration-gate evaluation (`image-benchmark.ts`), CLI runner (`run-forensic-benchmark.ts`), and `/evaluation` route
+- [ ] **Planned**: Multi-source, openly licensed labeled evaluation corpus (`50` to `500+` independent assets per class) for empirical calibration (Platt / temperature scaling)
+- [ ] **Partially Implemented**: External Python/CUDA inference service wired to `FORENSIC_GPU_SERVICE_URL` for CNN/ViT artifact detectors
 
 ### Developer Experience & Community
 
-- [x] **Implemented** — Comprehensive Vitest unit, PDF, and Security Matrix UI tests plus multi-page PDF and Markdown export
-- [x] **Implemented** — ECWoC '27 contributor documentation, issue/PR templates, and `docs/ASSET_ATTRIBUTION.md`
-- [ ] **Planned** — Public GitHub Discussions enablement and labeled starter issue backlog
+- [x] **Implemented**: Automated Vitest unit, PDF, and Security Matrix UI tests plus multi-page PDF and Markdown export
+- [x] **Implemented**: ECWoC '27 contributor documentation, issue/PR templates, `docs/ASSET_ATTRIBUTION.md`, and [ECWoC '27 Development Roadmap](docs/roadmap/README.md)
+- [ ] **Planned**: Public GitHub Discussions enablement and published issue backlog from [`docs/roadmap/issues/`](docs/roadmap/issues/)
 
 ---
 
@@ -474,7 +474,7 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 ## Good First Issues
 
-> There are currently zero open numbered issues in [MRINALPRAKASHFSD/Origin_AI/issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). Maintainers and new contributors can open starter issues directly from the actionable checklist below:
+> There are currently zero open numbered issues in [MRINALPRAKASHFSD/Origin_AI/issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). A prioritized 24-issue planning backlog (including 8 starter tasks) lives in the [ECWoC '27 Development Roadmap](docs/roadmap/README.md). Maintainers and new contributors can start directly from the checklist below:
 
 | Area                     | Candidate Starter Tasks in Current Codebase                                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -524,7 +524,7 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 <details>
 <summary><strong>What types of content can it analyze?</strong></summary>
-<p>Text (50–25,000 characters) and Images (JPEG, PNG, WebP up to 10 MB and 40 MP) are implemented and working today. Video and Document tabs in <code>/analyze</code> currently check file constraints on the client only and explicitly indicate that detection is not yet connected.</p>
+<p>Text (200 to 20,000 characters) and Images (JPEG, PNG, WebP up to 10 MB and 40 MP) are implemented and working today. Video and Document tabs in <code>/analyze</code> currently check file constraints on the client only and explicitly indicate that detection is not yet connected.</p>
 </details>
 
 <details>

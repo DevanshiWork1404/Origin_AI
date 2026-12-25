@@ -32,21 +32,23 @@ Tracks rate limits and abuse prevention without storing raw IP addresses.
 | `user_id`    | `uuid`        | Nullable                         | Optional user ID          |
 | `claimed_at` | `timestamptz` | Not Null, Default `now()`        | Timestamp of claim        |
 
-### 3. `assets` Table
+### 3. `file_assets` Table
 
-Manages uploaded documents and their retention windows.
+Manages uploaded files and their retention windows (`origin-assets` private bucket).
 
-| Column             | Type          | Constraints                      | Description                        |
-| ------------------ | ------------- | -------------------------------- | ---------------------------------- |
-| `id`               | `uuid`        | Primary Key, `gen_random_uuid()` | Asset identifier                   |
-| `storage_path`     | `text`        | Not Null, Unique                 | Path in `origin-assets` bucket     |
-| `user_id`          | `uuid`        | Nullable                         | Account owner                      |
-| `guest_token_hash` | `text`        | Nullable                         | Guest token hash                   |
-| `file_name`        | `text`        | Not Null                         | Original file name                 |
-| `mime_type`        | `text`        | Not Null                         | Validated MIME type                |
-| `size_bytes`       | `bigint`      | Not Null                         | File size                          |
-| `expires_at`       | `timestamptz` | Not Null                         | Expiration date (`now() + 7 days`) |
-| `created_at`       | `timestamptz` | Not Null, Default `now()`        | Upload date                        |
+| Column               | Type          | Constraints                         | Description                        |
+| -------------------- | ------------- | ----------------------------------- | ---------------------------------- |
+| `id`                 | `uuid`        | Primary Key, `gen_random_uuid()`    | Asset identifier                   |
+| `storage_bucket`     | `text`        | Not Null, Check (`'origin-assets'`) | Private storage bucket             |
+| `storage_key`        | `text`        | Not Null, Unique                    | Object path inside `origin-assets` |
+| `user_id`            | `uuid`        | Nullable                            | Account owner                      |
+| `guest_token_hash`   | `text`        | Nullable                            | Guest token hash                   |
+| `original_filename`  | `text`        | Not Null, Length 1..160             | Original file name                 |
+| `claimed_mime_type`  | `text`        | Not Null                            | Client-claimed MIME type           |
+| `verified_mime_type` | `text`        | Nullable                            | Server-verified MIME type          |
+| `file_size`          | `bigint`      | Nullable, Check (`<= 209715200`)    | File size in bytes                 |
+| `expires_at`         | `timestamptz` | Not Null                            | Expiration date (`now() + 7 days`) |
+| `created_at`         | `timestamptz` | Not Null, Default `now()`           | Upload date                        |
 
 ## Migrations History
 
@@ -55,7 +57,8 @@ Migrations are located in `drizzle/migrations/`:
 - `0000_migration.sql`: Initial schema initialization
 - `0001_migration.sql`: Index optimization and constraints
 - `0002_scan_quota_claims.sql`: Abuse mitigation and quota tracking table
-- `0003_file_infrastructure.sql`: Asset lifecycle tracking and storage integration
+- `0003_file_infrastructure.sql`: `file_assets`, `analysis_jobs`, upload quotas, and `origin-assets` storage setup
+- `0004_security_hardening.sql`: Privilege revocations on internal tables, `scans` direct insert/update removal, and `updated_at` trigger
 
 ## Row-Level Security (RLS)
 
