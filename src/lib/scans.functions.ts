@@ -13,7 +13,7 @@ async function loadOwned(data: Ref) {
   const { data: row } = await db.from("scans").select(COLS).eq("id", data.id).maybeSingle();
   if (!row) return null;
   if (!(await s.ownsScan(row, userId, data.guestToken))) return null;
-  return { row, db };
+  return { row, db, userId };
 }
 
 /** A scan is readable only by its owning account or the guest session that created it. */
@@ -31,7 +31,28 @@ export const deleteScan = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const r = await loadOwned(data);
     if (!r) throw new Error("Not found");
-    await r.db.from("scans").delete().eq("id", data.id);
+
+    // Clean up any private uploaded image asset owned by the same user/guest session.
+    const storageMeta = (
+      r.row.result as { storage?: { assetId?: unknown } | undefined } | null | undefined
+    )?.storage;
+    if (typeof storageMeta?.assetId === "string") {
+      const { getOwnedAsset } = await import("./assets.server");
+      const ownedAsset = await getOwnedAsset(storageMeta.assetId, r.userId, data.guestToken);
+      if (ownedAsset) {
+        await ownedAsset.db.storage
+          .from(ownedAsset.row.storage_bucket)
+          .remove([ownedAsset.row.storage_key])
+          .catch(() => undefined);
+        await ownedAsset.db
+          .from("file_assets")
+          .update({ upload_status: "deleted", failure_code: null, failure_message: null })
+          .eq("id", ownedAsset.row.id);
+      }
+    }
+
+    const { error } = await r.db.from("scans").delete().eq("id", data.id);
+    if (error) throw new Error("Could not delete scan");
     return { ok: true };
   });
 

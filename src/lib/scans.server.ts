@@ -2,6 +2,7 @@
 import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { extractClientIp } from "./network-security";
 
 export const LIMITS = {
   guestPerDay: 10,
@@ -48,10 +49,7 @@ export async function optionalUserId(): Promise<string | null> {
 
 export async function clientIpHash(): Promise<string> {
   const req = getRequest();
-  const ip =
-    req?.headers.get("cf-connecting-ip") ??
-    req?.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = extractClientIp(req?.headers);
   return sha256(`ip:${ip}`);
 }
 
@@ -88,7 +86,6 @@ export async function claimQuota(
   if (error) {
     console.error("Could not claim scan quota reservation", {
       code: error.code ?? "unknown",
-      message: error.message,
     });
     if (error.message.includes("Per-minute quota exceeded"))
       throw new Error("Too many analyses in a short time. Please wait a minute.");
