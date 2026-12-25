@@ -4,14 +4,16 @@ Origin AI uses TanStack Start server functions (`createServerFn`) inside the Nit
 
 ## Overview of Endpoints
 
-| Function               | Method | Auth Required | Description                                                            |
-| ---------------------- | ------ | ------------- | ---------------------------------------------------------------------- |
-| `analyzeText`          | POST   | Optional      | Stream AI text analysis and record scan                                |
-| `analyzeImage`         | POST   | Optional      | Validate, normalize, extract forensic metrics, and run vision analysis |
-| `getScanById`          | GET    | Optional      | Retrieve an existing scan by UUID                                      |
-| `listRecentScans`      | GET    | Optional      | Fetch recent scans owned by user or guest                              |
-| `uploadAsset`          | POST   | Optional      | Upload file to private storage with 7-day TTL                          |
-| `cleanupExpiredAssets` | POST   | Admin Secret  | Scheduled job to remove expired assets                                 |
+| Function              | Method | Auth Required | Description                                                            |
+| --------------------- | ------ | ------------- | ---------------------------------------------------------------------- |
+| `analyzeText`         | POST   | Optional      | Stream AI text analysis and record scan                                |
+| `analyzeImage`        | POST   | Optional      | Validate, normalize, extract forensic metrics, and run vision analysis |
+| `getScan`             | POST   | Optional      | Retrieve an existing scan by UUID                                      |
+| `deleteScan`          | POST   | Optional      | Delete an owned scan and its linked private `file_assets` object       |
+| `listScans`           | POST   | Optional      | Fetch recent scans owned by user or guest                              |
+| `createAssetUpload`   | POST   | Optional      | Authorize private `origin-assets` upload with quota tracking           |
+| `completeAssetUpload` | POST   | Optional      | Verify uploaded asset integrity and transition upload state            |
+| `/api/cleanup-assets` | POST   | Admin Secret  | Scheduled HTTP worker removing expired assets after 7 days             |
 
 ---
 
@@ -23,7 +25,7 @@ Analyzes a text submission for synthetic generation cues.
 
 ```typescript
 {
-  text: string;        // 50 to 25,000 characters
+  text: string;        // 200 to 20,000 characters
   guestToken?: string; // Browser-generated UUID for anonymous sessions
 }
 ```
@@ -43,7 +45,7 @@ Validates and normalizes an uploaded image (`FormData` binary upload or JSON bas
 
 ---
 
-### `getScanById`
+### `getScan`
 
 Fetches a persisted scan report and verifies ownership against `user_id` or `guest_token_hash`.
 
@@ -63,12 +65,12 @@ Fetches a persisted scan report and verifies ownership against `user_id` or `gue
 
 ---
 
-### `uploadAsset`
+### `createAssetUpload` & `completeAssetUpload`
 
-Uploads a file attachment to private object storage after extension, magic-byte, and size checks with a 7-day expiration timestamp.
+Creates a time-limited private upload record in `file_assets` with quota accounting, then verifies magic bytes and upload completion against the private `origin-assets` bucket.
 
 ---
 
-### `cleanupExpiredAssets`
+### `POST /api/cleanup-assets`
 
 Deletes expired `file_assets` rows and `origin-assets` storage objects older than 7 days. Requires `Authorization: Bearer <ASSET_CLEANUP_CRON_SECRET>`.
