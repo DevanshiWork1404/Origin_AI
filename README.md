@@ -53,14 +53,14 @@ Origin AI is **not** a universal truth detector. It is a forensic inspection and
 
 ## Vision and Objectives
 
-Origin AI has been selected as an approved project for **Elite Coders Winter of Code 2027 (ECWoC '27)**, maintained by **Mrinal Prakash**. The long-term roadmap separates live production capabilities from ongoing research objectives:
+Origin AI has been selected as an approved project for **Elite Coders Winter of Code 2027 (ECWoC '27)**, maintained by **Mrinal Prakash**. The project separates production features from active research goals:
 
-- **Evidence-driven verification** _(Implemented core)_: Separate direct measurements, interpretative visual signals, security boundary checks, and unavailable instrumentation in every report.
-- **Modality-aware analysis** _(Implemented for text and images)_: Classify images by content type before evaluating forensic categories so invalid priors are skipped cleanly.
-- **Reproducible benchmarking** _(Experimental prototype)_: Build versioned datasets with verified provenance, transformation robustness slices, and strict calibration sample gates (`>= 50` binary samples, `>= 20` per class).
-- **CPU-first, GPU-optional compute** _(Implemented architecture)_: Keep all spectral and residual extraction working natively on standard CPUs while keeping an external CUDA/Triton HTTP adapter modular (`FORENSIC_GPU_SERVICE_URL`).
-- **Expanded modalities** _(Planned objective)_: Connect real verification pipelines for uploaded video and multi-page documents instead of displaying placeholder scores.
-- **Camera sensor forensics & learned detectors** _(Planned research objective)_: Evaluate PRNU fixed-pattern noise, wavelet-domain models, and Vision Transformer backbones against diverse labeled benchmarks.
+- **Evidence-driven verification** (Implemented): Separates direct measurements, visual interpretation, security boundary checks, and unavailable instrumentation in every report.
+- **Modality-aware analysis** (Implemented for text and images): Classifies images by content type before evaluating forensic categories so invalid priors are skipped cleanly.
+- **Reproducible benchmarking** (Experimental prototype): Builds versioned datasets with verified provenance, transformation robustness slices, and sample-size calibration gates (`>= 50` binary samples, `>= 20` per class).
+- **CPU-first, GPU-optional compute** (Implemented architecture): Runs spectral and residual extraction natively on standard CPUs while keeping an external CUDA/Triton HTTP adapter modular (`FORENSIC_GPU_SERVICE_URL`).
+- **Expanded modalities** (Planned): Connects verification pipelines for uploaded video and multi-page documents instead of UI stubs.
+- **Camera sensor forensics and learned detectors** (Planned research): Evaluates PRNU fixed-pattern noise, wavelet models, and Vision Transformer backbones against diverse labeled benchmarks.
 
 ---
 
@@ -104,7 +104,7 @@ flowchart LR
     Infer["AI Gateway Analysis (SSE Stream or Vision JSON)"]
     Aggregate["Correlation Dampening & Abstention Rules"]
     Report["Verification Report (Interactive UI + Markdown + pdf-lib PDF)"]
-    Planned["Video & Document Analyzers (Planned — Currently UI Stub Only)"]
+    Planned["Video & Document Analyzers (Planned: UI Stub Only)"]
 
     Input --> Check
     Check --> Proc
@@ -144,7 +144,7 @@ flowchart LR
 
 | Category                                           | Capability & Technical Details                                                                                                                                                          | Module(s)                                                                                                                                                        | Status                       |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| **AI Text Verification**                           | Server-side SSE streaming analysis (`50`–`25,000` chars), passage-level segmentation, stylometric markers, correlation dampening, and 26-section reports                                | `src/lib/ai-gateway.ts`, `src/lib/analyze.functions.ts`, `src/lib/verification-report.ts`                                                                        | **Implemented**              |
+| **AI Text Verification**                           | Server-side SSE streaming analysis (`200` to `20,000` chars), passage-level segmentation, stylometric markers, correlation dampening, and 26-section reports                            | `src/lib/ai-gateway.ts`, `src/lib/analyze.functions.ts`, `src/lib/verification-report.ts`                                                                        | **Implemented**              |
 | **Upload Hardening & Decompression Guard**         | Validates extension/MIME parity, file magic headers, trailing EOF markers, `10 MB` cap, `16×16` min bounds, and `40 MP` (`16,384 px`) limit                                             | `src/lib/file-validation.ts`, `src/lib/image-normalization.ts`                                                                                                   | **Implemented**              |
 | **Image Integrity & Perceptual Similarity**        | Computes cryptographic **SHA-256** digest from raw uploaded bytes and 64-bit grayscale difference hash (**dHash**) for similarity checks                                                | `src/lib/image-normalization.ts`                                                                                                                                 | **Implemented**              |
 | **Modality Classification & Applicability**        | Classifies `photograph`, `digital_illustration`, `vector_graphic`, `screenshot`, `scanned_document`, or `mixed_media`; enforces 5 metric applicability states                           | `src/lib/image-metrics.ts` (`v3.0.0`)                                                                                                                            | **Implemented**              |
