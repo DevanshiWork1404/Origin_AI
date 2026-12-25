@@ -4,8 +4,15 @@ import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { listScans } from "@/lib/scans.functions";
 import { getGuestToken } from "@/lib/guest";
-import { VERDICT_LABEL, type Verdict } from "@/lib/analysis";
+import { VERDICT_LABEL } from "@/lib/analysis";
+import { IMAGE_VERDICT_LABELS } from "@/lib/image-analysis";
 import { BRAND } from "@/lib/brand";
+
+// Keep existing text labels for shared legacy verdicts; history metadata has no modality.
+const HISTORY_VERDICT_LABELS = new Map([
+  ...Object.entries(IMAGE_VERDICT_LABELS),
+  ...Object.entries(VERDICT_LABEL),
+]);
 
 export const Route = createFileRoute("/history")({
   ssr: false,
@@ -69,8 +76,8 @@ function HistoryPage() {
             <div className="min-w-0 flex-1">
               <p className="truncate">{s.title}</p>
               <p className="mt-1 label-mono">
-                {VERDICT_LABEL[s.verdict as Verdict]} · {s.confidence} confidence ·{" "}
-                {new Date(s.created_at).toLocaleString()}
+                {HISTORY_VERDICT_LABELS.get(s.verdict) ?? "Unknown verdict"} · {s.confidence}{" "}
+                confidence · {new Date(s.created_at).toLocaleString()}
               </p>
             </div>
           </Link>
