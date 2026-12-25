@@ -86,6 +86,7 @@ export interface NormalizedImageOutput {
 
 export const MAX_INFERENCE_DIMENSION = 2048;
 export const MAX_INFERENCE_BYTES = 1_500_000;
+const SAFE_SHARP_OPTIONS = { failOn: "error" as const, limitInputPixels: 40_000_000 };
 
 type SharpFactory = ((
   input?: Uint8Array | Buffer,
@@ -255,7 +256,7 @@ export async function inspectAndNormalizeImage(input: {
   }
 
   // Decompression bomb & resource exhaustion protection (bound to max 40 MP)
-  const sharpInstance = sharp(imageBytes, { failOn: "error", limitInputPixels: 40_000_000 });
+  const sharpInstance = sharp(imageBytes, SAFE_SHARP_OPTIONS);
   let meta: Metadata;
   try {
     meta = await sharpInstance.metadata();
@@ -295,7 +296,7 @@ export async function inspectAndNormalizeImage(input: {
 
   let computedMetrics: ReturnType<typeof analyzeDecodedPixels> | undefined;
   try {
-    let analysisPipe = sharp(imageBytes)
+    let analysisPipe = sharp(imageBytes, SAFE_SHARP_OPTIONS)
       .rotate()
       .resize(analysisTargetW, analysisTargetH, {
         fit: "inside",
@@ -333,7 +334,7 @@ export async function inspectAndNormalizeImage(input: {
   // Perceptual gradient difference hash (dHash 64-bit)
   let perceptualHash: string | undefined;
   try {
-    const dHashBuffer = await sharp(imageBytes)
+    const dHashBuffer = await sharp(imageBytes, SAFE_SHARP_OPTIONS)
       .rotate()
       .resize(9, 8, { fit: "fill" })
       .grayscale()
@@ -559,7 +560,7 @@ export async function inspectAndNormalizeImage(input: {
   }
 
   if (normalizedBytesBuffer.length > MAX_INFERENCE_BYTES) {
-    normalizedBytesBuffer = await sharp(imageBytes)
+    normalizedBytesBuffer = await sharp(imageBytes, SAFE_SHARP_OPTIONS)
       .rotate()
       .resize(1536, 1536, { fit: "inside", withoutEnlargement: true, kernel: "lanczos3" })
       .toColorspace("srgb")

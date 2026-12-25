@@ -295,8 +295,18 @@ export function validateFileTail(input: {
   }
   if (input.contentType === "image/webp") {
     const view = new DataView(input.bytes.buffer, input.bytes.byteOffset);
-    if (input.bytes.length < 8 || view.getUint32(4, true) + 8 !== input.totalSize)
+    // Validate RIFF declared chunk length only when `bytes` begins at file offset 0 (full buffer or <64KB tail);
+    // range reads from the end of >64KB files do not begin with the RIFF header.
+    const startsWithRiffWebp =
+      input.bytes.length >= 12 &&
+      startsWith(input.bytes, [0x52, 0x49, 0x46, 0x46]) &&
+      readAscii(input.bytes, 8, 4) === "WEBP";
+    if (
+      input.bytes.length < 8 ||
+      (startsWithRiffWebp && view.getUint32(4, true) + 8 !== input.totalSize)
+    ) {
       throw new FileValidationError("truncated_webp", "WebP file is incomplete.");
+    }
   }
   if (
     input.contentType === "application/pdf" &&
