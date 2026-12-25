@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { applySecurityHeaders } from "./lib/security-headers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,18 +45,67 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+async function handleCleanupAssetsRequest(request: Request): Promise<Response> {
+  if (request.method !== "POST") {
+    return applySecurityHeaders(
+      new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } }),
+      { isSensitiveDynamic: true },
+    );
+  }
+
+  const { authenticateCronRequest } = await import("./integrations/supabase/cron-auth");
+  const authError = await authenticateCronRequest(request);
+  if (authError) {
+    return applySecurityHeaders(authError, { isSensitiveDynamic: true });
+  }
+
+  try {
+    const { cleanupExpiredAssets } = await import("./lib/assets.server");
+    const cleaned = await cleanupExpiredAssets();
+    return applySecurityHeaders(
+      new Response(JSON.stringify({ ok: true, cleaned }), {
+        status: 200,
+        headers: { "content-type": "application/json; charset=utf-8" },
+      }),
+      { isSensitiveDynamic: true },
+    );
+  } catch {
+    return applySecurityHeaders(
+      new Response(JSON.stringify({ ok: false, error: "Cleanup execution failed." }), {
+        status: 500,
+        headers: { "content-type": "application/json; charset=utf-8" },
+      }),
+      { isSensitiveDynamic: true },
+    );
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/cleanup-assets") {
+      return handleCleanupAssetsRequest(request);
+    }
+
+    const isSensitiveDynamic =
+      url.pathname.startsWith("/_serverFn") || url.pathname.startsWith("/api/");
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return applySecurityHeaders(normalized, {
+        isSensitiveDynamic: isSensitiveDynamic || normalized.status >= 500,
+      });
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return applySecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        { isSensitiveDynamic: true },
+      );
     }
   },
 };
