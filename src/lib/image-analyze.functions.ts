@@ -5,7 +5,12 @@ import {
   type AllowedImageMimeType,
   type ImageAnalysisResult,
 } from "./image-analysis";
-import { validateFilePrefix, validateFileTail, FileValidationError } from "./file-validation";
+import {
+  validateFilePrefix,
+  validateFileTail,
+  normalizeFilename,
+  FileValidationError,
+} from "./file-validation";
 import { AnalysisProviderError } from "./ai-gateway";
 import { callImageAnalysisProvider } from "./image-gateway";
 import { persistScan, ScanPersistenceError } from "./scan-persistence";
@@ -28,8 +33,13 @@ interface ValidatedAnalyzeImageData {
   guestToken: string | null;
 }
 
+const MAX_BASE64_CHARS = Math.ceil((MAX_IMAGE_BYTES * 4) / 3) + 64;
+
 function decodeBase64ToUint8Array(base64: string): Uint8Array {
   const cleanBase64 = base64.replace(/^data:[^;]+;base64,/, "").trim();
+  if (cleanBase64.length > MAX_BASE64_CHARS) {
+    throw new Error("File exceeds the permitted size limit (10 MB).");
+  }
   if (typeof Buffer !== "undefined") {
     return new Uint8Array(Buffer.from(cleanBase64, "base64"));
   }
@@ -55,7 +65,7 @@ export const analyzeImage = createServerFn({ method: "POST" })
       }
       const rawName =
         "name" in fileEntry && typeof fileEntry.name === "string" ? fileEntry.name : "upload";
-      const filename = rawName.trim() || "upload";
+      const filename = normalizeFilename(rawName.trim() || "upload");
       const contentType = fileEntry.type.trim();
       if (!ALLOWED_IMAGE_MIME_TYPES.includes(contentType as AllowedImageMimeType)) {
         throw new Error("This image format is not supported. Please upload JPG, PNG, or WebP.");
@@ -83,6 +93,7 @@ export const analyzeImage = createServerFn({ method: "POST" })
     if (typeof legacy.filename !== "string" || !legacy.filename.trim()) {
       throw new Error("Filename is required.");
     }
+    const filename = normalizeFilename(legacy.filename);
     if (typeof legacy.contentType !== "string" || !legacy.contentType.trim()) {
       throw new Error("Content type is required.");
     }
@@ -98,9 +109,13 @@ export const analyzeImage = createServerFn({ method: "POST" })
     if (typeof legacy.base64 !== "string" || !legacy.base64.trim()) {
       throw new Error("Image data is required.");
     }
+    const cleanBase64 = legacy.base64.replace(/^data:[^;]+;base64,/, "").trim();
+    if (cleanBase64.length > MAX_BASE64_CHARS) {
+      throw new Error("File exceeds the permitted size limit (10 MB).");
+    }
     return {
       base64: legacy.base64,
-      filename: legacy.filename,
+      filename,
       contentType: legacy.contentType,
       size: legacy.size,
       guestToken: legacy.guestToken ?? null,
@@ -191,7 +206,7 @@ export const analyzeImage = createServerFn({ method: "POST" })
       // Record asset in file_assets for tracking and retention
       const nowIso = new Date().toISOString();
       const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
-      await db.from("file_assets").insert({
+      const { error: assetInsertError } = await db.from("file_assets").insert({
         id: createdAssetId,
         user_id: userId,
         guest_token_hash: guestHash,
@@ -208,6 +223,10 @@ export const analyzeImage = createServerFn({ method: "POST" })
         upload_authorized_until: nowIso,
         expires_at: expiresAt,
       });
+      if (assetInsertError) {
+        createdAssetId = null;
+        throw new Error("Could not authorize private file storage.");
+      }
       const uploadMs = Date.now() - uploadStart;
 
       // 7. Call AI Analysis Service (Vision) using normalized inference representation

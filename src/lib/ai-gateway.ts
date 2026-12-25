@@ -1,3 +1,5 @@
+import { validateExternalEndpointUrl } from "./network-security";
+
 export const PROVIDER_TIMEOUT_MS = 45_000;
 export const MAX_PROVIDER_RESPONSE_BYTES = 128 * 1024;
 
@@ -173,10 +175,11 @@ export async function callAnalysisProvider(
   try {
     let response: Response;
     try {
-      const gatewayUrl =
+      const rawGatewayUrl =
         process.env["AI_GATEWAY_URL"] ||
         process.env["OPENAI_BASE_URL"] ||
         "https://api.openai.com/v1/chat/completions";
+      const gatewayUrl = validateExternalEndpointUrl(rawGatewayUrl);
       response = await fetch(gatewayUrl, {
         method: "POST",
         headers: {

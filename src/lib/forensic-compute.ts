@@ -8,6 +8,8 @@
  * reference backend.
  */
 
+import { validateExternalEndpointUrl } from "./network-security";
+
 export type ComputeBackendId = "cpu-ts-v1" | "remote-nvidia-cuda-v1";
 
 export interface ComputeCapabilities {
@@ -421,7 +423,10 @@ export class RemoteGpuComputeBackend {
   constructor(options?: { endpointUrl?: string | undefined; timeoutMs?: number | undefined }) {
     const envUrl =
       typeof process !== "undefined" ? process.env["FORENSIC_GPU_SERVICE_URL"]?.trim() : undefined;
-    this.endpointUrl = options?.endpointUrl?.trim() || envUrl || null;
+    const candidate = options?.endpointUrl?.trim() || envUrl || null;
+    this.endpointUrl = candidate
+      ? validateExternalEndpointUrl(candidate).replace(/\/+$/, "")
+      : null;
     this.timeoutMs = options?.timeoutMs ?? 8000;
   }
 
