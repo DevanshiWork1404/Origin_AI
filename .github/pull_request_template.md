@@ -1,22 +1,24 @@
 ## Summary
 
-Provide a concise description of what this pull request changes and why.
+Describe what this pull request changes, why it is needed, and which issue it addresses.
 
 ## Type of Change
 
 - [ ] `feat`: New feature or user-facing capability
 - [ ] `fix`: Bug fix
-- [ ] `refactor`: Code refactoring without behavioral changes
-- [ ] `perf`: Performance improvement
+- [ ] `research`: Benchmark, forensic metric, or calibration improvement
+- [ ] `refactor`: Structural refactoring without behavioral changes
+- [ ] `perf`: Performance or compute optimization
 - [ ] `test`: New or updated tests
-- [ ] `docs`: Documentation updates
-- [ ] `ci` / `chore`: CI or build configuration changes
+- [ ] `docs`: Documentation or asset attribution updates
+- [ ] `ci` / `chore`: CI, tooling, or configuration changes
 
 ## Verification Checklist
 
-- [ ] Code passes `npm run lint` without errors
-- [ ] Code passes `npx tsc --noEmit` without type errors
-- [ ] Unit and integration tests pass with `npm run test`
-- [ ] Production build succeeds with `npm run build`
-- [ ] Follows plain language and clean documentation principles
-- [ ] Server-side secrets remain isolated and secure
+- [ ] `npx prettier --check` passes on modified files
+- [ ] `npx eslint src/` passes with zero errors
+- [ ] `npx tsc --noEmit` passes without type errors
+- [ ] `npm run test` (Vitest suite) passes without regressions
+- [ ] `npm run build` succeeds cleanly
+- [ ] CPU-only fallback remains intact if GPU or optional inference code was touched
+- [ ] No secrets, tokens, or unattributed third-party assets are included

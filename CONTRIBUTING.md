@@ -1,13 +1,38 @@
 # Contributing to Origin AI
 
-We welcome contributions to Origin AI. This guide outlines our development workflow and code standards.
+Thank you for your interest in contributing to Origin AI, including participants in **Elite Coders Winter of Code 2027 (ECWoC '27)** and independent open-source contributors.
+
+Origin AI welcomes contributions across TypeScript engineering, digital forensics, UI/UX, documentation, automated testing, security verification, and benchmark research.
+
+---
+
+## Ways to Contribute
+
+| Track                           | Examples of High-Impact Work                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Digital Forensics & Compute** | Spectral/noise residual metrics, transformation stress tests, calibration methods, CPU compute optimizations           |
+| **Benchmark & Datasets**        | Verified CC0/permissive multi-source manifests (`src/lib/benchmark-dataset.ts`), generator coverage, robustness slices |
+| **Backend & Security**          | Upload boundary hardening, quota atomicity tests, schema validation, error sanitization                                |
+| **Frontend & Accessibility**    | Keyboard navigation, responsive report tables, PDF layout polish, `/evaluation` visualization improvements             |
+| **Testing & QA**                | Unit tests, React Testing Library interactions, regression fixtures, edge-case coverage                                |
+| **Documentation & Attribution** | Setup troubleshooting, architecture diagrams, forensic methodology notes, asset attribution updates                    |
+
+---
 
 ## Development Setup
 
-1. Fork and clone the repository:
+### Prerequisites
+
+- **Node.js 22+** or **Bun 1.2+** (the repository uses `bun.lock` and supports npm or bun commands)
+- Git
+- _(Optional for live scans)_ A Supabase project (PostgreSQL + `origin-assets` storage bucket) and an AI Gateway key. You can run unit tests, the offline forensic benchmark CLI, and UI component tests locally **without** Supabase credentials or a GPU.
+
+### Local Setup
+
+1. Fork [MRINALPRAKASHFSD/Origin_AI](https://github.com/MRINALPRAKASHFSD/Origin_AI) and clone your fork:
 
    ```bash
-   git clone https://github.com/MRINALPRAKASHFSD/Origin_AI.git
+   git clone https://github.com/YOUR-USERNAME/Origin_AI.git
    cd Origin_AI
    ```
 
@@ -15,57 +40,72 @@ We welcome contributions to Origin AI. This guide outlines our development workf
 
    ```bash
    npm install
+   # or
+   bun install
    ```
 
-3. Create your local environment configuration:
+3. Copy the environment template if running the full server locally:
 
    ```bash
    cp .env.example .env
    ```
 
 4. Start the development server:
+
    ```bash
    npm run dev
    ```
 
-## Workflow and Conventions
+---
 
-- **Branch Naming**: Use descriptive prefixes such as `feat/`, `fix/`, `docs/`, `test/`, or `refactor/` (e.g., `feat/add-batch-scan`).
-- **Commit Messages**: Follow Conventional Commits:
-  - `feat`: User-facing features
-  - `fix`: Bug fixes
-  - `refactor`: Structural changes without altering behavior
-  - `test`: Adding or updating test cases
-  - `docs`: Documentation improvements
-  - `ci` / `chore`: Infrastructure and configuration updates
+## Contribution Workflow
+
+1. **Explore first**: Review the [README](README.md), [Architecture Guide](docs/architecture.md), and existing code before proposing overlapping work.
+2. **Find or open an issue**: Search [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). Comment on an unassigned issue to ask before starting substantial work, or open a new issue using the appropriate template (Bug Report, Feature Request, Research Proposal, or Documentation).
+3. **Create a scoped branch**: Use Conventional Commit prefixes:
+   - `feat/` for user-facing capabilities
+   - `fix/` for bug fixes
+   - `research/` for forensic metrics and benchmark experiments
+   - `docs/` for documentation and attribution updates
+   - `test/` for test coverage
+   - `refactor/` or `chore/` for cleanup and maintenance
+4. **Preserve safety and scientific honesty**:
+   - Keep API keys, service-role keys, and database operations strictly server-side.
+   - Never represent uncalibrated heuristic scores as statistical probabilities.
+   - Preserve CPU-only fallback for any forensic metric or compute helper.
+   - Record source and license details in [Asset Attribution](docs/ASSET_ATTRIBUTION.md) for any new fixture or graphic.
+5. **Run verification checks locally** before opening a PR.
+6. **Open a Pull Request** targeting the appropriate base branch and fill out the PR checklist cleanly.
+
+---
 
 ## Quality Gates
 
-Before opening a pull request, run all checks locally:
+Run the verification suite before submitting your pull request:
 
 ```bash
-# Verify formatting
-npm run format
+# 1. Check formatting on tracked files
+npx prettier --check README.md docs/ src/ scripts/*.ts test/fixtures/benchmark-manifest.json
 
-# Run linter
-npm run lint
+# 2. Lint source files
+npx eslint src/
 
-# Check TypeScript types
+# 3. Verify TypeScript types
 npx tsc --noEmit
 
-# Run unit and integration tests
+# 4. Run unit and component tests
 npm run test
 
-# Verify production build
+# 5. Run offline forensic benchmark (CPU, no network required)
+npm run benchmark -- --include-transforms
+
+# 6. Verify production build
 npm run build
 ```
 
-Every pull request must pass all automated CI checks before merging.
+---
 
-## Writing Style
+## Commit & Documentation Style
 
-All documentation, PR descriptions, and code comments in this repository adhere to plain language:
-
-- Lead with the main point.
-- Avoid generic buzzwords or conversational filler.
-- Keep explanations concrete, active, and concise.
+- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`).
+- Write clearly and concisely in plain English. Lead with what changed and why, state empirical limits honestly, and keep technical identifiers exact.

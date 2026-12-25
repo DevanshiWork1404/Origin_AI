@@ -1,0 +1,31 @@
+name: Documentation Improvement
+description: Report unclear documentation, broken links, missing setup steps, or attribution fixes
+title: "docs: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Help make Origin AI easier to understand and set up for new contributors and researchers.
+  - type: textarea
+    id: location
+    attributes:
+      label: File or Section Affected
+      description: Which documentation file, README section, or code guide needs improvement?
+      placeholder: "e.g., README.md (Installation), docs/architecture.md, CONTRIBUTING.md"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested Improvement or Missing Context
+      description: Explain what was confusing, outdated, or inaccurate, and what should replace it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Context
+      options:
+        - label: I am interested in opening a pull request for this documentation update
+          required: false
