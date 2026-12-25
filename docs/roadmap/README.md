@@ -4,7 +4,7 @@ This roadmap prepares **MRINALPRAKASHFSD/Origin_AI** for **Elite Coders Winter o
 
 > **Important status notes**
 >
-> - Zero GitHub Issues exist yet in `MRINALPRAKASHFSD/Origin_AI`. Issue files under `issues/` are numbered `001` to `024` as draft issue proposals ready for maintainer review and publishing.
+> - Wave 1 issues (`#15` through `#24`) are live in [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues) covering roadmap proposals `001` to `004`, `010`, `014` to `016`, `018`, and `024`. Remaining proposals (`005` to `009`, `011` to `013`, `017`, `019` to `023`) are Waves 2 to 4 drafts awaiting Wave 1 prerequisites before publication.
 > - Origin AI's forensic metrics are **uncalibrated heuristic indicators** (`calibrationSupported: false`, `PENDING_LABELED_DATASET`). Future ML/benchmark issues require strict provenance, held-out splits, and documented precision/recall/F1/FPR metrics rather than accuracy claims from unit tests.
 
 ---

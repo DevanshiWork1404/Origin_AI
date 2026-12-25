@@ -60,8 +60,8 @@ Origin AI welcomes contributions across TypeScript engineering, digital forensic
 
 ## Contribution Workflow
 
-1. **Explore first**: Review the [README](README.md), [Architecture Guide](docs/architecture.md), and [ECWoC '27 Development Roadmap](docs/roadmap/README.md) before proposing overlapping work.
-2. **Find or open an issue**: Search [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). Comment on an unassigned issue to ask before starting substantial work, or open a new issue using the appropriate template (Bug Report, Feature Request, Research Proposal, or Documentation).
+1. **Explore first**: Review the [README](README.md), [Architecture Guide](docs/architecture.md), and the [ECWoC '27 Development Roadmap](docs/roadmap/README.md) before proposing overlapping work.
+2. **Claim or open an issue**: Browse [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues) (`ECWoC 2027` and `good first issue` labels track live Wave 1 tasks). Comment on an unassigned issue to request assignment and wait for maintainer confirmation before starting substantial work, or file a new issue using the appropriate template.
 3. **Create a scoped branch**: Use Conventional Commit prefixes:
    - `feat/` for user-facing capabilities
    - `fix/` for bug fixes

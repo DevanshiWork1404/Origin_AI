@@ -442,7 +442,7 @@ Statuses below reflect verified implementation state in the codebase:
 
 - [x] **Implemented**: Automated Vitest unit, PDF, and Security Matrix UI tests plus multi-page PDF and Markdown export
 - [x] **Implemented**: ECWoC '27 contributor documentation, issue/PR templates, `docs/ASSET_ATTRIBUTION.md`, and [ECWoC '27 Development Roadmap](docs/roadmap/README.md)
-- [ ] **Planned**: Public GitHub Discussions enablement and published issue backlog from [`docs/roadmap/issues/`](docs/roadmap/issues/)
+- [x] **Implemented (Wave 1)**: Published the first 10 ECWoC '27 tasks (`#15` to `#24`) to [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues) across milestones M1, M3, and M4; Waves 2 to 4 remain tracked in [`docs/roadmap/`](docs/roadmap/README.md)
 
 ---
 
@@ -459,9 +459,9 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 ### Contribution Process
 
-1. Explore the codebase and read [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
-2. Browse [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues) for an open task, or file one using our issue templates (Bug Report, Feature Request, Research Proposal, or Documentation).
-3. Comment to ask for assignment before starting major work so efforts do not overlap.
+1. Explore the codebase and read [Contributing Guidelines](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), and the [ECWoC '27 Development Roadmap](docs/roadmap/README.md).
+2. Browse open tasks in [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues) (filter by `ECWoC 2027` or `good first issue`), or file a new report using our issue templates.
+3. Comment on the issue to request assignment and wait for maintainer confirmation before starting substantial work so efforts do not overlap.
 4. Fork the repository or create a feature branch (`feat/...`, `fix/...`, `research/...`, `docs/...`, `test/...`).
 5. Implement changes while preserving CPU fallback and server-only secret isolation.
 6. Add or update unit tests and documentation (including [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md) for any new visual asset).
@@ -474,17 +474,20 @@ Origin AI welcomes contributors from **Elite Coders Winter of Code 2027 (ECWoC '
 
 ## Good First Issues
 
-> There are currently zero open numbered issues in [MRINALPRAKASHFSD/Origin_AI/issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues). A prioritized 24-issue planning backlog (including 8 starter tasks) lives in the [ECWoC '27 Development Roadmap](docs/roadmap/README.md). Maintainers and new contributors can start directly from the checklist below:
+Wave 1 of the ECWoC '27 backlog is live in [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22), including all 8 Good First Issues and critical infrastructure tasks (`#15` to `#24`). Comment on any open issue and wait for maintainer assignment before starting work. Future Waves 2 to 4 are documented in the [ECWoC '27 Development Roadmap](docs/roadmap/README.md).
 
-| Area                     | Candidate Starter Tasks in Current Codebase                                                                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CI & DevOps**          | Move `workflows/ci.yml`, `workflows/security.yml`, and `workflows/release.yml` into `.github/workflows/` and verify Actions execution                               |
-| **Unit Tests**           | Expand boundary unit tests for corrupted WebP VP8X chunks in `src/test/file-validation.test.ts` and edge-case PDF pagination tests in `src/test/pdf-report.test.ts` |
-| **CPU Forensic Metrics** | Add color-channel cross-correlation or 8×8 JPEG block-artifact periodicity detection on CPU in `src/lib/forensic-compute.ts`                                        |
-| **Benchmark Datasets**   | Assemble a verified, openly licensed (`CC0` / permissive) photograph vs synthetic image manifest under `test/fixtures/` with `>= 50` binary samples                 |
-| **Visualization / UI**   | Plot radial FFT energy band curves (`radialBandEnergies`) inside `/scans/$id` and `/evaluation` using `recharts`                                                    |
-| **Accessibility & UI**   | Add keyboard shortcut / focus management audits across tabs in `src/routes/scans.$id.tsx`                                                                           |
-| **Documentation**        | Add contributor walkthroughs for local Supabase CLI migrations in `docs/database.md`                                                                                |
+| GitHub Issue                                                   | Roadmap Spec                                                                                             | Focus Area                                                                           | Priority |
+| :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :------- |
+| [#15](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/15) | [`001`](docs/roadmap/issues/001-move-github-workflows-and-fix-ci-pipeline.md)                            | Move CI/CodeQL workflows into `.github/workflows/` & fix ESLint scope                | `P0`     |
+| [#20](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/20) | [`004`](docs/roadmap/issues/004-remediate-npm-dependency-advisories-and-add-audit-gate.md)               | Upgrade vulnerable dependencies & remove silent audit pass _(CI gate follows `#15`)_ | `P0`     |
+| [#16](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/16) | [`002`](docs/roadmap/issues/002-update-landing-page-and-nav-for-live-capabilities.md)                    | Update homepage live mode status (`Image` -> `Available`) & navigation               | `P1`     |
+| [#19](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/19) | [`015`](docs/roadmap/issues/015-split-monolithic-scan-report-route-into-modular-components.md)           | Modularize `src/routes/scans.$id.tsx` into report components                         | `P2`     |
+| [#21](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/21) | [`014`](docs/roadmap/issues/014-add-radial-fft-spectrum-and-residual-charts-to-scan-reports.md)          | Visualize 2D-FFT radial spectrum with Recharts _(wire into report after `#19`)_      | `P2`     |
+| [#22](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/22) | [`016`](docs/roadmap/issues/016-add-roc-pr-and-calibration-plots-to-evaluation-dashboard.md)             | Plot ROC, Precision-Recall & reliability curves on `/evaluation`                     | `P2`     |
+| [#23](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/23) | [`018`](docs/roadmap/issues/018-add-password-reset-and-session-error-handling-on-auth-page.md)           | Add forgot-password recovery & redirect validation on `/auth`                        | `P2`     |
+| [#24](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues/24) | [`024`](docs/roadmap/issues/024-write-architecture-onboarding-and-forensic-method-contributor-guides.md) | Write contributor cookbooks under `docs/guides/`                                     | `P2`     |
+
+Non-beginner Wave 1 blockers (`#17` Drizzle `0004` migration sync, `#18` `analysis_jobs` background worker) are also open in [GitHub Issues](https://github.com/MRINALPRAKASHFSD/Origin_AI/issues).
 
 ---
 
