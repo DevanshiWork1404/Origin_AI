@@ -190,11 +190,11 @@ All application screenshots below were captured directly from the running Origin
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/home-landing.png" alt="Origin AI landing page showing forensic grid hero, mode selector for Text, Image, Video, and Document, and honest status badges" />
-      <p align="center"><strong>Landing Page (<code>/</code>)</strong> — Forensic workspace entry highlighting supported workflows and principles.</p>
+      <p align="center"><strong>Landing Page (<code>/</code>)</strong>: Forensic workspace entry showing supported workflows and principles.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/image-analyze.png" alt="Origin AI image analysis workspace showing drag-and-drop image upload rules for JPG, PNG, and WebP up to 10 MB" />
-      <p align="center"><strong>Image Analysis Workspace (<code>/analyze?mode=image</code>)</strong> — Format bounds, private bucket note, and client-side metadata inspection.</p>
+      <p align="center"><strong>Image Analysis Workspace (<code>/analyze?mode=image</code>)</strong>: Format bounds, private bucket note, and client-side metadata inspection.</p>
     </td>
   </tr>
 </table>
@@ -205,11 +205,11 @@ All application screenshots below were captured directly from the running Origin
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/image-scan-report.png" alt="Origin AI live image forensic audit report showing executive verdict banner, PDF and Markdown download buttons, 40/40 verified security controls, and uncalibrated heuristic score label" />
-      <p align="center"><strong>Image Verification Report (<code>/scans/$id</code>)</strong> — Live scan showing PDF/Markdown export actions, 40/40 verified security controls, and explicit uncalibrated heuristic labels. <em>Note how the crisp typography in this test poster caused the uncalibrated model to score it low on AI likelihood—illustrating why heuristic outputs must never be treated as ground truth.</em></p>
+      <p align="center"><strong>Image Verification Report (<code>/scans/$id</code>)</strong>: Live scan showing PDF/Markdown export actions, 40/40 verified security controls, and explicit uncalibrated heuristic labels. <em>Note how the crisp typography in this test poster caused the uncalibrated model to score it low on AI likelihood, illustrating why heuristic outputs must never be treated as ground truth.</em></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/evaluation-dashboard.png" alt="Origin AI internal /evaluation research dashboard displaying an amber experimental warning banner, dataset size of 16 samples, abstained baseline accuracy, unsupported calibration status, and stratified slice table" />
-      <p align="center"><strong>Research Evaluation Dashboard (<code>/evaluation</code>)</strong> — Displays offline benchmark size, abstention rate, ROC/PR-AUC, sample-gated calibration status (<code>Unsupported</code> on N&lt;50), and transformation slices.</p>
+      <p align="center"><strong>Research Evaluation Dashboard (<code>/evaluation</code>)</strong>: Displays offline benchmark size, abstention rate, ROC/PR-AUC, sample-gated calibration status (<code>Unsupported</code> on N&lt;50), and transformation slices.</p>
     </td>
   </tr>
 </table>
@@ -264,7 +264,7 @@ All application screenshots below were captured directly from the running Origin
 
 4. **Database and private storage setup (for live scans)**
 
-   Apply the SQL migrations in [`drizzle/migrations/`](drizzle/migrations/) (`0000_migration.sql` through `0003_file_infrastructure.sql`) against your Supabase PostgreSQL instance, and create a private Supabase Storage bucket named `origin-assets` (no public URLs). See [`docs/database.md`](docs/database.md) for schema details.
+   Apply the SQL migrations in [`drizzle/migrations/`](drizzle/migrations/) (`0000_migration.sql` through `0004_security_hardening.sql`) against your Supabase PostgreSQL instance, and create a private Supabase Storage bucket named `origin-assets` (no public URLs). See [`docs/database.md`](docs/database.md) for schema details.
 
 5. **Run the development server**
 
